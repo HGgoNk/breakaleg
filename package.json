@@ -1,0 +1,26 @@
+{
+  "name": "breakaleg",
+  "version": "1.0.0",
+  "description": "Break a Leg - Bay City Circuit",
+  "main": "src/main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node qa/race.test.mjs",
+    "build": "node build.mjs",
+    "start": "node build.mjs --serve",
+    "models": "node scripts/export-models.mjs",
+    "browser": "node qa/racing.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.187.0"
+  }
+}

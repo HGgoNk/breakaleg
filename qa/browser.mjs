@@ -1,0 +1,50 @@
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({viewport:{width:1280,height:720}})
+const errors=[]
+p.on('console',m=>{if(!['log','info'].includes(m.type()))console.log(m.text().slice(0,500))})
+p.on('pageerror',e=>{errors.push(e);console.error(e)})
+const shot=async name=>p.screenshot({path:'qa/'+name+'.jpg',quality:90,timeout:15000})
+const click=id=>p.locator('[data-do="'+id+'"]').first().click({timeout:10000})
+await p.goto(pathToFileURL('BreakALeg.html').href)
+await p.waitForSelector('#home:visible',{timeout:15000})
+await p.waitForTimeout(700)
+await shot('menu')
+await click('next')
+await click('settings')
+await p.selectOption('#quality','medium')
+await click('back')
+await click('new')
+await p.waitForSelector('#score:not(:empty)',{timeout:20000})
+await p.mouse.down()
+await p.waitForFunction(()=>document.querySelector('#loadout .count')?.textContent<110,null,{timeout:18000})
+await p.mouse.up()
+await shot('game')
+console.log(await p.locator('#hud').innerText())
+await p.keyboard.press('f')
+await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('도보'),null,{timeout:12000})
+await shot('foot')
+await p.keyboard.press('e')
+await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('KM/H'),null,{timeout:15000})
+await p.keyboard.press('f')
+await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('도보'),null,{timeout:15000})
+await p.keyboard.down('Shift')
+await p.keyboard.down('w')
+await p.waitForFunction(()=>parseInt(document.querySelector('#distance').textContent.match(/\d+/)[0])>=5,null,{timeout:15000})
+await shot('sprint')
+await p.keyboard.up('w')
+await p.keyboard.up('Shift')
+await p.keyboard.press('Escape')
+await click('save')
+await p.reload()
+await click('continue')
+await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('도보'))
+console.log('restored',await p.locator('#hud').innerText())
+assert.equal(errors.length,0)
+}finally{await browser.close()}
+
+
+

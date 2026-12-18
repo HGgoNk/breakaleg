@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BREAK A LEG · 베이 시티 서킷</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="back"></div>
+<canvas id="view"></canvas>
+<div id="home" hidden>
+<header>
+<svg class="bridge" viewBox="0 0 70 34" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 29H69M18 34V1M52 34V1M1 23Q11 21 18 5Q35 34 52 5Q59 21 69 23"/><path stroke-width="1.5" d="M8 21V29M26 16V29M35 20V29M44 16V29M62 21V29"/></svg>
+SAN FRANCISCO
+<div id="tools"><button data-do="sound" title="소리" aria-label="소리"></button><button data-do="full" title="전체 화면" aria-label="전체 화면"></button></div>
+</header>
+<main>
+<h1>BREAK <span>A LEG</span></h1>
+<div class="tag"><i></i>베이 시티 서킷　/　STREET RACING</div>
+<nav id="actions"></nav>
+</main>
+<div id="career"></div>
+<div id="turn" title="드래그해서 차량 회전"></div>
+<div id="showcase"></div>
+</div>
+<div id="hud" hidden>
+<div id="shade"></div><div id="damage"></div><div id="markers"></div>
+<div id="score"></div><div id="distance"></div>
+<div id="direction"></div><div id="countdown"></div><div id="boostFx"></div>
+<div id="status"></div><canvas id="route" width="430" height="360"></canvas>
+<div id="prompt"></div><div id="tip"></div><div id="feed"></div>
+</div>
+<div id="overlay" hidden></div>
+<div id="notice" hidden></div>
+<div id="boot">BREAK <span>A LEG</span><small>엔진 준비 중</small></div>
+<script src="game.js"></script>
+</body>
+</html>
+
+
